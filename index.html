@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rede Raízes do Nordeste - Autoatendimento Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand-wrapper">
+                <h1 class="logo">Raízes do Nordeste</h1>
+                <span class="tagline">O sabor autêntico do nosso sertão</span>
+            </div>
+            <div class="store-selector">
+                <label for="unitSelect">📍 Unidade:</label>
+                <select id="unitSelect" onchange="changeUnit()">
+                    <option value="recife">Recife - Centro</option>
+                    <option value="curitiba">Curitiba - Batel</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="menu-section">
+            <h2 class="section-title">Nosso Cardápio Regional</h2>
+            <div class="menu-grid" id="menuGrid"></div>
+        </section>
+
+        <aside class="cart-sidebar" id="cartSidebar">
+            <div class="cart-header">
+                <h2>Seu Bornal de Compras</h2>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <p class="empty-msg">Nenhum prato selecionado ainda.</p>
+            </div>
+            <div class="loyalty-box">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="usePoints" onchange="updateCartDisplay()"> 
+                    Usar pontos do Programa Fidelidade (-R$ 5,00)
+                </label>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row"><span>Subtotal:</span><span id="subtotalVal">R$ 0,00</span></div>
+                <div class="summary-row total"><span>Total do Pedido:</span><span id="totalVal">R$ 0,00</span></div>
+            </div>
+            <button class="btn-checkout" onclick="processCheckout()">Concluir e Pagar Oxente!</button>
+        </aside>
+    </main>
+
+    <div class="lgpd-banner" id="lgpdBanner">
+        <div class="lgpd-content">
+            <p>Prezado cliente, utilizamos cookies para lembrar suas preferências de temperos e pratos regionais. Ao continuar navegando, você concorda com nossos termos de privacidade em total conformidade com a LGPD.</p>
+            <div class="lgpd-buttons">
+                <button class="btn-sub" onclick="rejectCookies()">Rejeitar</button>
+                <button class="btn-main" onclick="acceptCookies()">Aceitar e Navegar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-card" id="modalCard">
+            <div class="spinner" id="modalSpinner"></div>
+            <h3 id="modalTitle">Processando seu pagamento...</h3>
+            <p id="modalBody">Estamos conectando com o ambiente seguro da operadora externa financeira.</p>
+            <button class="btn-modal-close hidden" id="modalCloseBtn" onclick="closeModal()">Fechar Janela</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
