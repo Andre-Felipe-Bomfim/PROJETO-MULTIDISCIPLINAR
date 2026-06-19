@@ -25,6 +25,37 @@
     </header>
 
     <main class="app-main">
+        <section class="user-section">
+            <div class="card-box" id="loginBox">
+                <h3 class="box-title">Identifique-se / Cadastro</h3>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">E-mail:</label>
+                        <input type="text" id="loginEmail" placeholder="exemplo@email.com">
+                        <span class="error-msg id="emailError"></span>
+                    </div>
+                    <div class="form-group lgpd-check">
+                        <label class="checkbox-container" id="lblLgpdCheck">
+                            <input type="checkbox" id="lgpdRegisterConsent">
+                            Aceito os termos de uso e o rastreamento de perfil (LGPD).
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-login">Entrar no Sistema</button>
+                </form>
+            </div>
+
+            <div class="card-box hidden" id="profileBox">
+                <h3 class="box-title">Bem-vindo, <span id="userNamePanel">Cliente</span>!</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px;">Sua conta está integrada ao Programa Fidelidade.</p>
+                
+                <div class="privacy-governance">
+                    <h4>Painel de Privacidade (LGPD)</h4>
+                    <button class="btn-privacy" onclick="alert('Seus dados cadastrais foram exportados em formato JSON e enviados para seu e-mail simulado.')">Exportar meus dados cadastrais</button>
+                    <button class="btn-privacy btn-danger" onclick="handleAnonimization()">Excluir conta e anonimizar dados</button>
+                </div>
+            </div>
+        </section>
+
         <section class="menu-section">
             <h2 class="section-title">Nosso Cardápio Regional</h2>
             <div class="menu-grid" id="menuGrid"></div>
@@ -47,7 +78,7 @@
                 <div class="summary-row"><span>Subtotal:</span><span id="subtotalVal">R$ 0,00</span></div>
                 <div class="summary-row total"><span>Total do Pedido:</span><span id="totalVal">R$ 0,00</span></div>
             </div>
-            <button class="btn-checkout" onclick="processCheckout()">Concluir e Pagar Oxente!</button>
+            <button class="btn-checkout" onclick="processCheckout()">Concluir e Pagar!</button>
         </aside>
     </main>
 

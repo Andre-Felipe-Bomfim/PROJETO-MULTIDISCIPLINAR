@@ -298,3 +298,81 @@ body {
     .cart-sidebar { position: sticky; top: 120px; }
     .lgpd-content { flex-direction: row; justify-content: space-between; align-items: center; }
 }
+
+.card-box {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--border-cordel);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.box-title {
+    color: var(--primary-terracota);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #e9dbcd;
+    padding-bottom: 5px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group input {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.btn-login {
+    background-color: var(--accent-sun);
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-login:hover { background-color: var(--primary-terracota); }
+
+@keyframes flash-red {
+    0%, 100% { background-color: transparent; }
+    50% { background-color: rgba(229, 62, 62, 0.3); }
+}
+.flash-error {
+    animation: flash-red 0.5s ease 3;
+    border: 1px solid #e53e3e;
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.privacy-governance {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e0;
+}
+.privacy-governance h4 { font-size: 0.95rem; margin-bottom: 8px; color: var(--text-coffee); }
+.btn-privacy {
+    display: block; width: 100%; padding: 8px; margin-bottom: 8px;
+    background-color: #edf2f7; color: var(--text-coffee);
+    border: 1px solid #cbd5e0; border-radius: 4px; font-size: 0.85rem;
+    font-weight: bold; cursor: pointer; text-align: center;
+}
+.btn-privacy:hover { background-color: #e2e8f0; }
+.btn-privacy.btn-danger { color: #e53e3e; }
+.btn-privacy.btn-danger:hover { background-color: #fed7d7; }
+
+@media (min-width: 1024px) {
+    .app-main {
+        display: grid;
+        grid-template-columns: 280px 1fr 340px;
+        gap: 20px;
+    }
+}

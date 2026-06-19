@@ -1,5 +1,6 @@
 const state = {
     currentUnit: "recife",
+    userLoggedIn: false,
     products: [
         { id: 1, name: "Tapioca de Carne de Sol", price: 18.50, availableIn: ["recife", "curitiba"] },
         { id: 2, name: "Cuscuz Nordestino Completo", price: 14.00, availableIn: ["recife"] },
@@ -100,6 +101,15 @@ function processCheckout() {
         return;
     }
     
+    if (!state.userLoggedIn) {
+        alert("Identifique-se no painel lateral antes de concluir o seu pedido.");
+        
+        const loginBox = document.getElementById("loginBox");
+        loginBox.style.border = "2px solid var(--accent-sun)";
+        setTimeout(() => loginBox.style.border = "2px solid var(--border-cordel)", 2000);
+        return;
+    }
+    
     const overlay = document.getElementById("paymentModal");
     const spinner = document.getElementById("modalSpinner");
     const title = document.getElementById("modalTitle");
@@ -117,7 +127,7 @@ function processCheckout() {
         
         if (totalVal === 14.00) {
             spinner.classList.add("hidden");
-            title.innerText = "❌ Transação Recusada";
+            title.innerText = "Transação Recusada";
             body.innerText = "O gateway de pagamento retornou erro: Saldo insuficiente ou cartão bloqueado. Tente novamente.";
             closeBtn.classList.remove("hidden");
         } else {
@@ -153,5 +163,43 @@ function checkLGPDPermissions() {
     const banner = document.getElementById("lgpdBanner");
     if (localStorage.getItem("lgpd_consent") && banner) {
         banner.classList.add("hidden");
+    }
+}
+
+function handleLogin(event) {
+    event.preventDefault();
+    
+    const emailInput = document.getElementById("loginEmail").value.trim();
+    const lgpdCheck = document.getElementById("lgpdRegisterConsent").checked;
+    const lblLgpdCheck = document.getElementById("lblLgpdCheck");
+    
+    if (!emailInput.includes("@")) {
+        alert("Por favor, insira um e-mail válido");
+        return;
+    }
+    
+    if (!lgpdCheck) {
+        lblLgpdCheck.classList.add("flash-error");
+        setTimeout(() => lblLgpdCheck.classList.remove("flash-error"), 1500);
+        return;
+    }
+    
+    const userName = emailInput.split("@")[0];
+    document.getElementById("userNamePanel").innerText = userName;
+    
+    state.userLoggedIn = true; 
+    
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("profileBox").classList.remove("hidden");
+}
+
+function handleAnonimization() {
+    if (confirm("Tem certeza de que deseja excluir sua conta? Seus dados pessoais serão completamente anonimizados no banco de dados em conformidade com a LGPD.")) {
+        alert("Conta excluída com sucesso. Seus registros foram anonimizados.");
+        // Reseta o estado para deslogado
+        document.getElementById("loginEmail").value = "";
+        document.getElementById("lgpdRegisterConsent").checked = false;
+        document.getElementById("profileBox").classList.add("hidden");
+        document.getElementById("loginBox").classList.remove("hidden");
     }
 }
